@@ -3,18 +3,60 @@
         xmlns:vm="using:Boggart.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
         x:Class="Boggart.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="Boggart">
+        Title="Boggart"
+        MinWidth="700" MinHeight="450">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
-    </Design.DataContext>
+  <Design.DataContext>
+    <vm:MainWindowViewModel/>
+  </Design.DataContext>
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+  <Grid ColumnDefinitions="220,*">
 
+    <!-- Sidebar -->
+    <Border Grid.Column="0"
+            Background="#1e1e2e"
+            Padding="12">
+      <DockPanel>
+
+        <!-- Header -->
+        <TextBlock DockPanel.Dock="Top"
+                   Text="Boggart"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Foreground="#cdd6f4"
+                   Margin="0,0,0,16"/>
+
+        <!-- New Connection button -->
+        <Button DockPanel.Dock="Bottom"
+                Content="+ New Connection"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Background="#313244"
+                Foreground="#cdd6f4"
+                Padding="8"
+                Margin="0,8,0,0"/>
+
+        <!-- Connection list (empty for now) -->
+        <ListBox Background="Transparent"
+                 BorderThickness="0"/>
+
+      </DockPanel>
+    </Border>
+
+    <!-- Main content area -->
+    <Border Grid.Column="1"
+            Background="#181825"
+            Padding="24">
+      <TextBlock Text="Select or create a connection to get started."
+                 Foreground="#6c7086"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 FontSize="14"/>
+    </Border>
+
+  </Grid>
 </Window>
